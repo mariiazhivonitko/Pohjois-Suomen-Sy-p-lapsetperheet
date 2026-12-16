@@ -36,7 +36,7 @@ const PAYMENT = {
   // Card / online bank payment page from the payment provider (e.g. Paytrail, Stripe).
   // Leave empty "" until the organization has an account: the card option stays hidden.
   cardUrl: "",
-  permit: "Rahankeräyslupa RA/2022/1458, Poliisihallitus"   // TARKISTA: 1458 or 1164?
+  permit: "Rahankeräyslupa RA/2022/1164, Poliisihallitus"   // parent association's permit
 };
 
 const payDialog = document.getElementById("payDialog");

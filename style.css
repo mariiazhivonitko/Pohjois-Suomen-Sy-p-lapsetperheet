@@ -574,6 +574,10 @@ footer a { text-decoration: underline; }
   .hero { min-height: 510px; padding: 55px 20px; }
   .logo img { height: 48px; }
   .banner .donate-button { margin-top: -22px; font-size: 17px; padding: 13px 30px; }
+  /* on phones: show the banner taller and crop the sides,
+     so the text in the middle is bigger and easier to read */
+  .banner img { height: 300px; object-position: 58% 50%; }
+  .about h2 { font-size: 30px; line-height: 1.25; }
   .hero p { font-size: 16px; }
 
   .features { grid-template-columns: 1fr; gap: 5px; }
