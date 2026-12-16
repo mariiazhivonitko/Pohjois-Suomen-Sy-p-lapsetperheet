@@ -108,8 +108,8 @@
     </button>
 
     <p class="payment-note">
-      Lahjoituksen voi tehdä turvallisesti virallisen
-      lahjoituspalvelumme kautta.
+      Lahjoita tilisiirrolla tai MobilePaylla.
+      Kiitos tuestasi!
     </p>
   </div>
 </section>
@@ -148,6 +148,54 @@
 </section>
 
 </main>
+
+<!-- DONATION WINDOW: opens when "Lahjoita nyt" is clicked.
+     The bank details are filled in from PAYMENT in script.js -->
+<dialog class="pay-dialog" id="payDialog" aria-labelledby="payTitle">
+  <button class="pay-close" type="button" aria-label="Sulje" onclick="closeDonate()">×</button>
+
+  <div class="pay-heart">♡</div>
+  <h2 id="payTitle">Kiitos, että lahjoitat!</h2>
+  <p class="pay-sum" id="paySum"></p>
+  <p class="pay-intro">Valitse sinulle sopivin tapa:</p>
+
+  <!-- Card / online bank: shown only when PAYMENT.cardUrl in script.js is filled in -->
+  <div class="pay-option pay-card" id="payCard" hidden>
+    <h3>Kortti tai verkkopankki</h3>
+    <p>Maksa turvallisesti maksupalvelun sivulla.</p>
+    <a class="donate-button" id="payCardLink" href="#" target="_blank" rel="noopener">Siirry maksamaan →</a>
+  </div>
+
+  <div class="pay-option">
+    <h3>Tilisiirto</h3>
+    <dl>
+      <dt>Saaja</dt>
+      <dd><span data-pay="receiver"></span></dd>
+      <dt>Tilinumero (IBAN)</dt>
+      <dd><span data-pay="iban"></span>
+        <button type="button" class="copy" data-copy="iban">Kopioi</button></dd>
+      <dt>Viesti</dt>
+      <dd><span data-pay="message"></span>
+        <button type="button" class="copy" data-copy="message">Kopioi</button></dd>
+      <dt>Summa</dt>
+      <dd><span data-pay="amount"></span></dd>
+    </dl>
+  </div>
+
+  <div class="pay-option">
+    <h3>MobilePay</h3>
+    <dl>
+      <dt>Numero</dt>
+      <dd><span data-pay="mobilepay"></span>
+        <button type="button" class="copy" data-copy="mobilepay">Kopioi</button></dd>
+      <dt>Viesti</dt>
+      <dd><span data-pay="mobilepayMessage"></span></dd>
+    </dl>
+  </div>
+
+  <p class="pay-permit" data-pay="permit"></p>
+  <button type="button" class="donate-button" onclick="closeDonate()">Valmis ♡</button>
+</dialog>
 
 <footer id="yhteys">
   <img class="footer-logo" src="images/pohjois-suomen-syopalapsiperheet-logo-white.svg"
