@@ -31,8 +31,9 @@ const PAYMENT = {
   receiver: "Pohjois-Suomen syöpälapsiperheet",
   iban: "FI61 4600 0011 2371 67",
   message: "Joululahjoitus",
-  mobilepay: "98486",                        // TARKISTA: this is the parent association's number
-  mobilepayMessage: "Pohjois-Suomen syöpälapsiperheet",
+  mobilepayReceiver: "PSSLP Tuki ry",
+  mobilepay: "#10630",
+  mobilepayMessage: "Joululahjoitus",
   // Card / online bank payment page from the payment provider (e.g. Paytrail, Stripe).
   // Leave empty "" until the organization has an account: the card option stays hidden.
   cardUrl: "",
@@ -78,7 +79,7 @@ payDialog.addEventListener("click", event => {
 // "Kopioi" buttons copy the IBAN / message / number
 payDialog.querySelectorAll(".copy").forEach(button => {
   button.addEventListener("click", async () => {
-    const text = PAYMENT[button.dataset.copy];
+    const text = PAYMENT[button.dataset.copy].replace(/^#/, ""); // copy without the #
     try {
       await navigator.clipboard.writeText(text);
     } catch (e) {
