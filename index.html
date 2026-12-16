@@ -1,255 +1,164 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lahjoita – Pohjois-Suomen syöpälapsiperheet</title>
-<meta name="description" content="Tue syöpää sairastavien lasten ja nuorten perheitä Pohjois-Suomessa. Lahjoitukset käytetään vertaistuki- ja virkistystoimintaan.">
-<style>
-  :root{
-    --gold:#e3a72f; --gold-soft:#fbf1da; --ink:#2b2a33; --muted:#5f5d6b;
-    --bg:#fffaf3; --card:#ffffff; --teal:#2f7f86; --teal-dark:#1f5c61; --line:#eee3d0;
-    --radius:18px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
-  a{color:var(--teal-dark)}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
-  .draft-banner{background:#fff4c2;border-bottom:1px solid #e9d27a;font-size:14px;padding:8px 20px;text-align:center}
-  header.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
-  .ribbon{width:30px;height:30px;flex:none}
-  .lang{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
-  .lang button{border:0;background:none;padding:6px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
-  .lang button[aria-pressed="true"]{background:var(--teal);color:#fff}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lahjoita jouluna ja tuo toivoa syöpään sairastuneille lapsille ja heidän perheilleen Pohjois-Suomessa.">
+<title>Lahjoita jouluna – Pohjois-Suomen Syöpälapsetperheet</title>
 
-  .hero{padding:40px 0 56px;display:grid;gap:32px;grid-template-columns:1.2fr .8fr;align-items:center}
-  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 16px}
-  .hero p.lead{font-size:19px;color:var(--muted);margin:0 0 26px}
-  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;
-    padding:14px 26px;border-radius:999px;border:0;font-size:17px;cursor:pointer}
-  .btn:hover{background:var(--teal-dark)}
-  .btn.ghost{background:transparent;color:var(--teal-dark);border:2px solid var(--teal)}
-  .hero-art{background:var(--gold-soft);border-radius:28px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-  .hero-art .ph{position:absolute;bottom:12px;left:12px;right:12px}
-
-  section{padding:48px 0}
-  h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 12px}
-  .sub{color:var(--muted);margin:0 0 28px;max-width:640px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .card h3{margin:8px 0 6px;font-size:19px}
-  .card p{margin:0;color:var(--muted)}
-  .icon{width:44px;height:44px;border-radius:12px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:22px}
-
-  .give{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .ways{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .way{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--bg)}
-  .way h3{margin:0 0 12px;display:flex;gap:10px;align-items:center}
-  .field{margin:0 0 12px}
-  .field .label{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-  .field .value{font-weight:700;font-size:19px;word-break:break-word}
-  .copy{margin-left:8px;font-size:13px;border:1px solid var(--teal);background:#fff;color:var(--teal-dark);border-radius:999px;padding:3px 10px;cursor:pointer;vertical-align:middle}
-  .permit{margin-top:22px;font-size:15px;color:var(--muted);background:var(--gold-soft);border-radius:12px;padding:14px 16px}
-
-  .placeholder{background:#fff4c2;border:2px dashed #d9b400;border-radius:8px;padding:1px 6px;font-weight:600;color:#6b5600}
-  .placeholder-block{background:#fffbe6;border:2px dashed #d9b400;border-radius:14px;padding:14px;font-size:14px;color:#6b5600;text-align:center}
-
-  .quote{font-size:21px;font-style:italic;max-width:720px;margin:0 auto;text-align:center}
-  .quote cite{display:block;margin-top:10px;font-size:15px;font-style:normal;color:var(--muted)}
-
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-
-  [data-lang="en"] .fi, [data-lang="fi"] .en{display:none}
-
-  @media (max-width:760px){
-    .hero{grid-template-columns:1fr;padding-top:16px}
-    .hero-art{aspect-ratio:16/10}
-    .grid3,.ways,.contact{grid-template-columns:1fr}
-    body{font-size:16px}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-lang="fi">
 
-<div class="draft-banner">
-  <span class="fi">LUONNOS – keltaisella merkityt kohdat pitää vielä tarkistaa tai täydentää.</span>
-  <span class="en">DRAFT – items highlighted in yellow still need to be checked or filled in.</span>
-</div>
+<body>
 
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#">
-      <svg class="ribbon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-4 0-6 3-6 6 0 3 2 6 4 9l-6 11h5l3-6 3 6h5l-6-11c2-3 4-6 4-9 0-3-2-6-6-6zm0 4c1.6 0 2.4 1.2 2.4 2.4 0 1.5-1 3.3-2.4 5.3-1.4-2-2.4-3.8-2.4-5.3C13.6 8.2 14.4 7 16 7z" fill="#e3a72f"/></svg>
-      <span>Pohjois-Suomen syöpälapsiperheet</span>
+<header>
+  <nav class="nav">
+    <a class="logo" href="#home">
+      <img src="images/pohjois-suomen-syopalapsiperheet-logo.svg"
+           alt="Pohjois-Suomen Syöpälapsetperheet">
     </a>
-    <div class="lang" role="group" aria-label="Kieli / Language">
-      <button type="button" data-set="fi" aria-pressed="true">FI</button>
-      <button type="button" data-set="en" aria-pressed="false">EN</button>
-    </div>
-  </header>
 
-  <main>
-  <div class="hero">
+    <button class="menu-toggle" aria-label="Avaa valikko"
+      aria-expanded="false" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Etusivu</a>
+      <a href="#lahjoita">Lahjoita</a>
+      <a href="#toiminta">Toimintamme</a>
+      <a href="#meista">Tietoa meistä</a>
+      <a href="#yhteys">Yhteystiedot</a>
+      <a class="donate-small" href="#lahjoita">♡ Lahjoita</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="banner" id="home">
+  <img src="images/banner_Christmas.jpg"
+       alt="Pohjois-Suomen Syöpälapsetperheet. Lahjoita jouluna – anna toivoa sairastavan lapsen ja hänen perheensä arkeen. Yhdessä olemme enemmän.">
+  <a href="#lahjoita" class="donate-button">♡ Lahjoita nyt</a>
+</section>
+
+<div class="gold-line"></div>
+
+<section class="why" id="toiminta">
+  <h2 class="section-title">Miksi lahjoituksesi on tärkeä?</h2>
+
+  <div class="features">
+    <article class="feature">
+      <div class="feature-icon">♡</div>
+      <h3>Autat perheitä</h3>
+      <p>Tuet syöpään sairastuneita lapsia ja heidän läheisiään.</p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">🎁</div>
+      <h3>Lahjoitat toivoa</h3>
+      <p>Pienikin lahjoitus voi tuoda iloa ja helpotusta arkeen.</p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">✧</div>
+      <h3>Olet mukana</h3>
+      <p>Yhdessä voimme tehdä enemmän.</p>
+    </article>
+  </div>
+</section>
+
+<section class="donation" id="lahjoita">
+  <div class="donation-inner">
+    <h2 class="section-title">Valitse lahjoitussumma</h2>
+
+    <p class="donation-description">
+      Jokainen lahjoitus on arvokas. Kiitos, että haluat olla
+      mukana tukemassa lapsia ja heidän perheitään.
+    </p>
+
+    <div class="amounts">
+      <button class="amount" data-amount="10">
+        <strong>10 €</strong>
+        Pieni lahja,<br>suuri merkitys
+      </button>
+
+      <button class="amount" data-amount="25">
+        <strong>25 €</strong>
+        Lämpöä perheen<br>jouluun
+      </button>
+
+      <button class="amount" data-amount="50">
+        <strong>50 €</strong>
+        Tukea vaikeaan<br>arkeen
+      </button>
+
+      <button class="amount" data-amount="100">
+        <strong>100 €</strong>
+        Yhdessä<br>enemmän
+      </button>
+    </div>
+
+    <div class="custom-amount">
+      <label for="customAmount">Tai valitse oma summa (€)</label>
+      <input type="number" id="customAmount"
+        min="1" step="1" placeholder="Esimerkiksi 30">
+    </div>
+
+    <button class="donate-button" onclick="donate()">
+      ♡ Lahjoita nyt
+    </button>
+
+    <p class="payment-note">
+      Lahjoituksen voi tehdä turvallisesti virallisen
+      lahjoituspalvelumme kautta.
+    </p>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<section class="about" id="meista">
+  <div class="about-inner">
+    <div class="about-art" aria-label="Joulun symboli">🏡</div>
+
     <div>
-      <h1>
-        <span class="fi">Kukaan perhe ei ole yksin, kun lapsi sairastuu syöpään</span>
-        <span class="en">No family should face childhood cancer alone</span>
-      </h1>
-      <p class="lead">
-        <span class="fi">Tuemme syöpää sairastavia lapsia, nuoria ja heidän perheitään Pohjois-Suomessa sairaalassa ja sen ulkopuolella. Lahjoituksesi tuo perheille vertaistukea, lepoa ja yhteisiä ilon hetkiä.</span>
-        <span class="en">We support children and young people with cancer, and their families, in Northern Finland, both in hospital and at home. Your gift brings families peer support, rest and moments of joy together.</span>
+      <h2>Tietoa toiminnastamme</h2>
+      <p>
+        Pohjois-Suomen Syöpälapsetperheet on yhdistys,
+        joka tukee syöpään sairastuneita lapsia ja heidän
+        perheitään Pohjois-Suomessa.
       </p>
-      <a class="btn" href="#lahjoita"><span class="fi">Lahjoita nyt</span><span class="en">Donate now</span></a>
-      <a class="btn ghost" href="#toiminta" style="margin-left:8px"><span class="fi">Mitä teemme</span><span class="en">What we do</span></a>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 200 200" width="70%"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="100" cy="100" r="78" fill="#fff" opacity=".7"/>
-        <path d="M100 150s-44-26-44-58c0-14 10-24 23-24 9 0 16 5 21 12 5-7 12-12 21-12 13 0 23 10 23 24 0 32-44 58-44 58z" fill="#e3a72f"/>
-        <circle cx="80" cy="94" r="6" fill="#fff"/><circle cx="120" cy="94" r="6" fill="#fff"/>
-      </g></svg>
-      <div class="ph placeholder-block">
-        <span class="fi">Tähän perheiden tai toiminnan kuva (luvan kanssa)</span>
-        <span class="en">Photo of activities or families here (with permission)</span>
-      </div>
-    </div>
-  </div>
-  </main>
-</div>
-
-<section id="toiminta">
-  <div class="wrap">
-    <h2><span class="fi">Mihin lahjoituksesi menee</span><span class="en">Where your gift goes</span></h2>
-    <p class="sub">
-      <span class="fi">Kerätyillä varoilla tuetaan vapaaehtoisvoimin toteutettavaa Pohjois-Suomen syöpälapsiperheiden vertaistuki- ja virkistystoimintaa.</span>
-      <span class="en">Donations fund the volunteer-run peer support and recreational activities for families of children with cancer in Northern Finland.</span>
-    </p>
-    <div class="grid3">
-      <div class="card">
-        <div class="icon">🤝</div>
-        <h3><span class="fi">Vertaistuki</span><span class="en">Peer support</span></h3>
-        <p><span class="fi">Kuukausittaiset vertaistuki-illat lasten veri- ja syöpätautien osastolla. Toinen vanhempi ymmärtää, miltä tuntuu.</span><span class="en">Monthly peer support evenings on the children's blood and cancer ward. Another parent understands how it feels.</span></p>
-      </div>
-      <div class="card">
-        <div class="icon">🏠</div>
-        <h3><span class="fi">Koti lähellä sairaalaa</span><span class="en">A home near the hospital</span></h3>
-        <p><span class="fi">Ylläpidämme Oulussa asuntoa, jossa kaukaa tulevat vanhemmat voivat yöpyä hoitojaksojen aikana.</span><span class="en">We keep an apartment in Oulu where parents from far away can stay during treatment periods.</span></p>
-      </div>
-      <div class="card">
-        <div class="icon">🌞</div>
-        <h3><span class="fi">Virkistys ja yhteiset hetket</span><span class="en">Recreation and time together</span></h3>
-        <p><span class="fi">Retkiä ja tapahtumia koko perheelle, jotta arkeen mahtuu myös iloa ja lepoa.</span><span class="en">Trips and events for the whole family, so there is room for joy and rest too.</span></p>
-      </div>
+      <p>
+        Haluamme tuoda perheiden arkeen iloa, lämpöä,
+        yhteisöllisyyttä ja käytännön tukea vaikeina aikoina.
+      </p>
+      <p>
+        Lahjoituksilla voidaan mahdollistaa perheille
+        virkistystä, vertaistukea ja muita tukitoimia.
+      </p>
+      <a href="#yhteys" class="read-more">Lue lisää →</a>
     </div>
   </div>
 </section>
 
-<section id="lahjoita" class="give">
-  <div class="wrap">
-    <h2><span class="fi">Näin voit lahjoittaa</span><span class="en">How to donate</span></h2>
-    <p class="sub"><span class="fi">Jokainen lahjoitus, pieni tai suuri, menee suoraan perheiden hyväksi.</span><span class="en">Every gift, big or small, goes directly to helping families.</span></p>
-
-    <div class="ways">
-      <div class="way">
-        <h3>🏦 <span class="fi">Tilisiirto</span><span class="en">Bank transfer</span></h3>
-        <div class="field"><span class="label"><span class="fi">Saaja</span><span class="en">Recipient</span></span>
-          <span class="value">Pohjois-Suomen syöpälapsiperheet</span>
-          <div><span class="placeholder"><span class="fi">Tarkista saajan virallinen nimi</span><span class="en">Confirm official recipient name</span></span></div></div>
-        <div class="field"><span class="label">IBAN</span>
-          <span class="value" id="iban">FI61 4600 0011 2371 67</span><button class="copy" type="button" data-copy="iban"><span class="fi">Kopioi</span><span class="en">Copy</span></button></div>
-        <div class="field"><span class="label"><span class="fi">Viesti</span><span class="en">Message</span></span>
-          <span class="value"><span class="fi">Lahjoitus</span><span class="en">Lahjoitus (donation)</span></span></div>
-      </div>
-
-      <div class="way">
-        <h3>📱 MobilePay</h3>
-        <div class="field"><span class="label"><span class="fi">Numero</span><span class="en">Number</span></span>
-          <span class="value"><span class="placeholder"><span class="fi">MobilePay-numero puuttuu</span><span class="en">MobilePay number missing</span></span></span></div>
-        <p style="margin:0;color:var(--muted);font-size:15px">
-          <span class="fi">Jos osastolla ei ole omaa MobilePay-numeroa, tämän kortin voi poistaa tai korvata yhdistyksen numerolla, kun käytäntö on sovittu.</span>
-          <span class="en">If the branch has no MobilePay number of its own, remove this card or use the association's number once that is agreed.</span>
-        </p>
-      </div>
-
-      <div class="way">
-        <h3>🎁 <span class="fi">Yritykset ja suuremmat lahjoitukset</span><span class="en">Companies and larger gifts</span></h3>
-        <p style="margin:0 0 8px"><span class="fi">Haluatko tehdä suuremman lahjoituksen, järjestää keräyksen tai tukea tiettyä toimintaa? Ota yhteyttä puheenjohtajaan.</span><span class="en">Would you like to make a larger gift, organise a fundraiser or support a specific activity? Please contact our chair.</span></p>
-        <p style="margin:0"><strong>Kristina Viinamäki</strong><br>
-          <a href="tel:+358409104374">040 910 4374</a><br>
-          <a href="mailto:kristinaviinamaki@gmail.com">kristinaviinamaki@gmail.com</a></p>
-      </div>
-
-      <div class="way">
-        <h3>💛 <span class="fi">Muita tapoja auttaa</span><span class="en">Other ways to help</span></h3>
-        <p style="margin:0"><span class="fi">Voit myös tehdä muistolahjoituksen, ryhtyä vapaaehtoiseksi tai jakaa tätä sivua. Jokainen jako auttaa.</span><span class="en">You can also give in memory of someone, volunteer, or share this page. Every share helps.</span></p>
-        <p style="margin:12px 0 0"><button class="btn ghost" type="button" id="share" style="padding:8px 18px;font-size:15px"><span class="fi">Jaa sivu</span><span class="en">Share this page</span></button></p>
-      </div>
-    </div>
-
-    <div class="permit">
-      <span class="fi">Rahankeräyslupa: <strong>RA/2022/1458</strong></span>
-      <span class="en">Fundraising permit (Finland): <strong>RA/2022/1458</strong></span>
-      <span class="placeholder"><span class="fi">Tarkista luvan numero ja haltija</span><span class="en">Confirm permit number and holder</span></span><br>
-      <span class="fi">Toiminta on osa Pohjois-Suomen Syöpäyhdistys ry:tä.</span>
-      <span class="en">We are a local branch of Pohjois-Suomen Syöpäyhdistys ry (Northern Finland Cancer Society).</span>
-    </div>
-  </div>
+<section class="final-appeal">
+  <div class="heart">♡</div>
+  <h2>Joulun suurin lahja on välittäminen.</h2>
+  <p>Kiitos, että olet mukana tuomassa toivoa lapsille ja perheille.</p>
+  <a href="#lahjoita" class="donate-button">♡ Lahjoita nyt</a>
 </section>
 
-<section>
-  <div class="wrap">
-    <p class="quote">
-      <span class="placeholder"><span class="fi">Tähän lyhyt lainaus vanhemmalta (luvan kanssa)</span><span class="en">A short quote from a parent here (with permission)</span></span>
-      <cite><span class="fi">– Vanhempi, Oulu</span><span class="en">– Parent, Oulu</span></cite>
-    </p>
-  </div>
-</section>
+</main>
 
-<section id="yhteystiedot" style="padding-top:0">
-  <div class="wrap">
-    <h2><span class="fi">Yhteystiedot</span><span class="en">Contact</span></h2>
-    <div class="contact">
-      <div class="card">
-        <h3>Pohjois-Suomen syöpälapsiperheet</h3>
-        <p><a href="mailto:ps.syopalapsiperheet@gmail.com">ps.syopalapsiperheet@gmail.com</a><br>
-        <a href="https://www.facebook.com/syopalapsiperheet/">Facebook</a> · <a href="https://www.instagram.com/syopalapsiperheet/">Instagram</a></p>
-      </div>
-      <div class="card">
-        <h3>Pohjois-Suomen Syöpäyhdistys ry</h3>
-        <p>Rautatienkatu 22 B 13, 90100 Oulu<br>
-        <a href="https://pohjois-suomensyopayhdistys.fi/paikallisosastot/pohjois-suomen-syopalapsiperheet/">pohjois-suomensyopayhdistys.fi</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© Pohjois-Suomen syöpälapsiperheet</span>
-    <span class="fi">Kiitos, että olet mukana.</span><span class="en">Thank you for being with us.</span>
-  </div>
+<footer id="yhteys">
+  <img class="footer-logo" src="images/pohjois-suomen-syopalapsiperheet-logo-white.svg"
+       alt="Pohjois-Suomen Syöpälapsetperheet">
+  <p><strong>Pohjois-Suomen Syöpälapsetperheet</strong></p>
+  <p>Yhdessä olemme enemmän. ♡</p>
+  <p>Lisää yhdistyksen yhteystiedot ja viralliset linkit tähän.</p>
+  <p>© 2026 Pohjois-Suomen Syöpälapsetperheet</p>
 </footer>
 
-<script>
-  const body=document.body;
-  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
-    body.dataset.lang=b.dataset.set; document.documentElement.lang=b.dataset.set;
-    document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  }));
-  document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
-    const v=document.getElementById(btn.dataset.copy).textContent.replace(/\s/g,'');
-    try{await navigator.clipboard.writeText(v);const o=btn.innerHTML;btn.textContent='✓';setTimeout(()=>btn.innerHTML=o,1500);}catch(e){}
-  }));
-  document.getElementById('share').addEventListener('click',async()=>{
-    const data={title:document.title,url:location.href};
-    if(navigator.share){try{await navigator.share(data)}catch(e){}}
-    else{try{await navigator.clipboard.writeText(location.href);}catch(e){}}
-  });
-</script>
+<script src="script.js"></script>
+
 </body>
 </html>
