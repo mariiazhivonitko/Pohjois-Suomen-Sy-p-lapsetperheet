@@ -414,38 +414,83 @@ header {
 /* FOOTER */
 
 footer {
-  padding: 35px 25px;
-  text-align: center;
   background: #684522;
   color: #fff4df;
   font-size: 14px;
 }
 
-footer a { text-decoration: underline; }
-
-.social {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 12px 0;
+.footer-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 25px 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;   /* three columns side by side */
+  gap: 40px;
 }
 
-.social a {
-  text-decoration: none;
-  border: 1px solid #e6c47e;
-  border-radius: 30px;
-  padding: 6px 18px;
-  color: #fff4df;
+.footer-col h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 19px;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(230,196,126,.35);
 }
 
-.social a:hover { background: #e6c47e; color: #684522; }
+.footer-col p { margin-bottom: 6px; }
 
 .footer-logo {
   height: 90px;
   width: auto;
-  margin: 0 auto 15px;
   display: block;
+  margin-bottom: 14px;
+}
+
+.footer-slogan {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold-light);
+}
+
+.footer-links { list-style: none; }
+
+.footer-links li { margin-bottom: 10px; }
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff4df;
+  transition: color .2s;
+}
+
+.footer-links svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--gold-light);
+}
+
+.footer-links a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(230,196,126,.25);
+  padding: 18px 25px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,244,223,.7);
+}
+
+@media (max-width: 760px) {
+  .footer-inner {
+    grid-template-columns: 1fr;   /* on phones: one column, centered */
+    text-align: center;
+    gap: 30px;
+    padding: 45px 25px 30px;
+  }
+  .footer-logo { margin: 0 auto 12px; }
+  .footer-links a { justify-content: center; }
 }
 
 /* DONATION WINDOW */

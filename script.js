@@ -43,7 +43,7 @@ const PAYMENT = {
 const payDialog = document.getElementById("payDialog");
 
 // Put the PAYMENT details into the window
-payDialog.querySelectorAll("[data-pay]").forEach(el => {
+document.querySelectorAll("[data-pay]").forEach(el => {  // dialog + footer
   const key = el.dataset.pay;
   if (PAYMENT[key]) el.textContent = PAYMENT[key];
 });
