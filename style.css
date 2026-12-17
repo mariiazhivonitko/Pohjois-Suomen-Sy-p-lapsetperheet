@@ -524,10 +524,14 @@ header {
 
 .final-appeal {
   text-align: center;
-  padding: 85px 25px;
+  padding: 110px 25px 130px;
   background:
-    radial-gradient(ellipse at 50% 20%, #f7e0b3, transparent 65%),
-    linear-gradient(120deg, #fff8e9, #f0dfc0);
+    /* soft fade at the top and bottom edges into the page colour */
+    linear-gradient(to bottom, var(--cream) 0%, rgba(255,250,241,0) 22%, rgba(255,250,241,0) 80%, var(--cream) 100%),
+    /* soft light glow in the middle so the text is easy to read */
+    radial-gradient(ellipse 45% 60% at 50% 45%, rgba(255,250,241,.75), transparent 75%),
+    url("images/footer_background.webp") center bottom / cover no-repeat,
+    #f5e3c2;   /* colour shown while the photo loads */
 }
 
 .final-appeal h2 {
@@ -784,7 +788,16 @@ footer {
   .about-inner { grid-template-columns: 1fr; gap: 30px; }
   .about-art { min-height: 230px; font-size: 75px; }
   .about-photo { aspect-ratio: 4 / 3; }
-  .about-badge { display: none; }   /* too big for small screens */
+  .about-badge { display: none; }
+  /* on phones: show the middle of the photo, lighter so the text stays readable */
+  .final-appeal {
+    padding: 80px 20px 100px;
+    background:
+      linear-gradient(to bottom, var(--cream) 0%, rgba(255,250,241,0) 20%, rgba(255,250,241,0) 82%, var(--cream) 100%),
+      linear-gradient(rgba(255,250,241,.55), rgba(255,250,241,.55)),
+      url("images/footer_background.webp") 50% bottom / cover no-repeat,
+      #f5e3c2;
+  }   /* too big for small screens */
 
   .section-title { margin-bottom: 30px; }
 }
