@@ -423,6 +423,24 @@ footer {
 
 footer a { text-decoration: underline; }
 
+.social {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.social a {
+  text-decoration: none;
+  border: 1px solid #e6c47e;
+  border-radius: 30px;
+  padding: 6px 18px;
+  color: #fff4df;
+}
+
+.social a:hover { background: #e6c47e; color: #684522; }
+
 .footer-logo {
   height: 90px;
   width: auto;
