@@ -773,7 +773,7 @@ footer {
   .banner .donate-button { margin-top: -22px; font-size: 17px; padding: 13px 30px; }
   /* on phones: show the banner taller and crop the sides,
      so the text in the middle is bigger and easier to read */
-  .banner img { height: 300px; object-position: 58% 50%; }
+  .banner img { height: auto; max-height: none; }   /* phones: show the whole banner, nothing cut */
   .about h2 { font-size: 30px; line-height: 1.25; }
   .hero p { font-size: 16px; }
 
@@ -790,13 +790,16 @@ footer {
   .about-photo { aspect-ratio: 4 / 3; }
   .about-badge { display: none; }
   /* on phones: show the middle of the photo, lighter so the text stays readable */
+  /* phones: the whole photo is shown as a strip at the bottom,
+     the text sits above it on a soft cream-gold background */
   .final-appeal {
-    padding: 80px 20px 100px;
+    padding: 60px 20px calc(37.5vw + 30px);   /* 37.5vw = photo height (2048x768) */
     background:
-      linear-gradient(to bottom, var(--cream) 0%, rgba(255,250,241,0) 20%, rgba(255,250,241,0) 82%, var(--cream) 100%),
-      linear-gradient(rgba(255,250,241,.55), rgba(255,250,241,.55)),
-      url("images/footer_background.webp") 50% bottom / cover no-repeat,
-      #f5e3c2;
+      /* soft fade over the top edge of the photo */
+      linear-gradient(#f8e9cc, rgba(248,233,204,0)) left 0 bottom 23.5vw / 100% 14vw no-repeat,
+      linear-gradient(to bottom, var(--cream) 0%, #f8e9cc 100%) top / 100% calc(100% - 37.5vw) no-repeat,
+      url("images/footer_background.webp") center bottom / 100% auto no-repeat,
+      #f8e9cc;
   }   /* too big for small screens */
 
   .section-title { margin-bottom: 30px; }
