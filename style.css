@@ -790,16 +790,16 @@ footer {
   .about-photo { aspect-ratio: 4 / 3; }
   .about-badge { display: none; }
   /* on phones: show the middle of the photo, lighter so the text stays readable */
-  /* phones: the whole photo is shown as a strip at the bottom,
-     the text sits above it on a soft cream-gold background */
+  /* phones: text on top of the photo. The photo is very wide, so on a
+     narrow screen it fills the section and its sides are trimmed.
+     88% = show the right side with the gold ribbon. */
   .final-appeal {
-    padding: 60px 20px calc(37.5vw + 30px);   /* 37.5vw = photo height (2048x768) */
+    padding: 70px 20px 90px;
     background:
-      /* soft fade over the top edge of the photo */
-      linear-gradient(#f8e9cc, rgba(248,233,204,0)) left 0 bottom 23.5vw / 100% 14vw no-repeat,
-      linear-gradient(to bottom, var(--cream) 0%, #f8e9cc 100%) top / 100% calc(100% - 37.5vw) no-repeat,
-      url("images/footer_background.webp") center bottom / 100% auto no-repeat,
-      #f8e9cc;
+      linear-gradient(to bottom, var(--cream) 0%, rgba(255,250,241,0) 18%, rgba(255,250,241,0) 85%, var(--cream) 100%),
+      radial-gradient(ellipse 80% 55% at 50% 45%, rgba(255,250,241,.7), rgba(255,250,241,.15) 80%),
+      url("images/footer_background.webp") 88% bottom / cover no-repeat,
+      #f5e3c2;
   }   /* too big for small screens */
 
   .section-title { margin-bottom: 30px; }
